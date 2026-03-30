@@ -2,20 +2,26 @@ PATH
   remote: .
   specs:
     plausible_api (0.4.2)
+      cgi (~> 0.5.1)
 
 GEM
   remote: https://rubygems.org/
   specs:
-    minitest (5.22.2)
-    rake (13.1.0)
+    cgi (0.5.1)
+    drb (2.2.3)
+    minitest (6.0.2)
+      drb (~> 2.0)
+      prism (~> 1.5)
+    prism (1.9.0)
+    rake (13.3.1)
 
 PLATFORMS
   ruby
 
 DEPENDENCIES
-  minitest (~> 5.22.2)
+  minitest (~> 6.0.2)
   plausible_api!
-  rake (~> 13.1.0)
+  rake (~> 13.3.1)
 
 BUNDLED WITH
-   2.5.6
+  4.0.9
