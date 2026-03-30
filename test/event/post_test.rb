@@ -12,7 +12,7 @@ class PlausibleApiEventPostTest < Minitest::Test
     assert_equal "pageview", event.name
     assert_equal "example.com", event.domain
     assert_equal "app://localhost/pageview", event.url
-    assert_equal "plausible_api_ruby/#{PlausibleApi::VERSION}", event.user_agent
+    assert_equal "Ruby PlausibleApi/#{PlausibleApi::VERSION}", event.user_agent
 
     assert_nil event.ip
     assert_nil event.props
@@ -90,7 +90,7 @@ class PlausibleApiEventPostTest < Minitest::Test
     event = PlausibleApi::Event::Post.new(@options)
     expected = {
       "content-type" => "application/json",
-      "user-agent" => "plausible_api_ruby/#{PlausibleApi::VERSION}"
+      "User-Agent" => "Ruby PlausibleApi/#{PlausibleApi::VERSION}"
     }
     assert_equal expected, event.request_headers
   end
@@ -100,7 +100,7 @@ class PlausibleApiEventPostTest < Minitest::Test
     event = PlausibleApi::Event::Post.new(@options)
     expected = {
       "content-type" => "application/json",
-      "user-agent" => "plausible_api_ruby/#{PlausibleApi::VERSION}",
+      "User-Agent" => "Ruby PlausibleApi/#{PlausibleApi::VERSION}",
       "x-forwarded-for" => "127.0.0.1"
     }
     assert_equal expected, event.request_headers
@@ -139,7 +139,7 @@ class PlausibleApiEventPostTest < Minitest::Test
     @options.delete(:user_agent)
     event = PlausibleApi::Event::Post.new(@options)
     assert_equal [], event.errors
-    assert_equal "plausible_api_ruby/#{PlausibleApi::VERSION}", event.user_agent
+    assert_equal "Ruby PlausibleApi/#{PlausibleApi::VERSION}", event.user_agent
   end
 
   def test_errors_revenue_not_hash

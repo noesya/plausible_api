@@ -5,7 +5,7 @@ module PlausibleApi
     # Setting up default values
     def initialize
       @base_url = "https://plausible.io"
-      @default_user_agent = "plausible_api_ruby/#{PlausibleApi::VERSION}"
+      @default_user_agent = "Ruby PlausibleApi/#{PlausibleApi::VERSION}"
       @api_key = nil
       @site_id = nil
     end
