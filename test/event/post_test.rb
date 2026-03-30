@@ -151,7 +151,7 @@ class PlausibleApiEventPostTest < Minitest::Test
   def test_errors_revenue_hash_with_wrong_keys
     @options[:revenue] = {foo: "bar"}
     event = PlausibleApi::Event::Post.new(@options)
-    assert_equal [revenue: "revenue must have keys amount, currency but was {:foo=>\"bar\"}"], event.errors
+    assert_equal [revenue: "revenue must have keys amount, currency but was {foo: \"bar\"}"], event.errors
   end
 
   def test_errors_props_not_hash

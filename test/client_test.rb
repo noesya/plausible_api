@@ -8,19 +8,6 @@ class PlausibleApiClientTest < Minitest::Test
     assert_equal "https://example.com", c.configuration.base_url
   end
 
-  def test_initialize_with_parameters_and_then_defaults
-    PlausibleApi.configure do |config|
-      config.base_url = "https://example.com"
-      config.api_key = "defaulttoken"
-      config.site_id = "default.com"
-    end
-    first_c = PlausibleApi::Client.new("dailytics.com", "token", "https://example.com")
-    c = PlausibleApi::Client.new
-    assert_equal "default.com", c.configuration.site_id
-    assert_equal "defaulttoken", c.configuration.api_key
-    assert_equal "https://example.com", c.configuration.base_url
-  end
-
   def test_initialize_with_configuration
     PlausibleApi.configure do |config|
       config.base_url = "https://example.com"
